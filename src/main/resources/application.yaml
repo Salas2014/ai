@@ -6,3 +6,14 @@ spring:
       genai:
         api-key: ${GOOGLE_GENAI_API_KEY:}
         model: models/gemini-1.5-pro
+
+    chat:
+      client:
+        enabled: true
+
+    openai:
+      api-key: ${GROQ_API_KEY:}
+      model: mixtral-8x7b-32768
+      base-url: https://api.groq.com/openai
+
+
