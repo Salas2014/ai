@@ -11,9 +11,9 @@ spring:
       client:
         enabled: true
 
-    openai:
-      api-key: ${GROQ_API_KEY:}
-      model: mixtral-8x7b-32768
-      base-url: https://api.groq.com/openai
+#    openai:
+#      api-key: ${GROQ_API_KEY:}
+#      model: mixtral-8x7b-32768
+#      base-url: https://api.groq.com/openai
 
 

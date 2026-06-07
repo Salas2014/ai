@@ -11,6 +11,8 @@ import org.springframework.ai.vectorstore.SimpleVectorStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.core.io.Resource;
 
 import java.io.File;
@@ -27,27 +29,31 @@ public class RagConfiguration {
 
     @Value("classpath:/data/models.json")
     private Resource models;
-
-
-    @Bean
-    SimpleVectorStore simpleVectorStore(EmbeddingModel embeddingModel) throws IOException {
-        var simpleVectorStore = SimpleVectorStore.builder(embeddingModel).build();
-        var vectorStoreFile = getVectorStoreFile();
-        if (vectorStoreFile.exists()) {
-            LOG.info("Vector Store File Exists,");
-            simpleVectorStore.load(vectorStoreFile);
-        } else {
-            LOG.info("Vector Store File Does Not Exist, loading documents");
-            TextReader textReader = new TextReader(models);
-            textReader.getCustomMetadata().put("filename", "models.txt");
-            List<Document> documents = textReader.get();
-            TextSplitter textSplitter = new TokenTextSplitter();
-            List<Document> splitDocuments = textSplitter.apply(documents);
-            simpleVectorStore.add(splitDocuments);
-            simpleVectorStore.save(vectorStoreFile);
-        }
-        return simpleVectorStore;
-    }
+//
+//    @Bean
+//    @Lazy
+//    SimpleVectorStore simpleVectorStore(ObjectProvider<EmbeddingModel> embeddingModelProvider) throws IOException {
+//        EmbeddingModel embeddingModel = embeddingModelProvider.getIfAvailable();
+//        if (embeddingModel == null) {
+//            throw new IllegalStateException("No EmbeddingModel bean available. Ensure spring-ai-starter-model-google-genai is configured with GOOGLE_GENAI_API_KEY.");
+//        }
+//        var simpleVectorStore = SimpleVectorStore.builder(embeddingModel).build();
+//        var vectorStoreFile = getVectorStoreFile();
+//        if (vectorStoreFile.exists()) {
+//            LOG.info("Vector Store File Exists,");
+//            simpleVectorStore.load(vectorStoreFile);
+//        } else {
+//            LOG.info("Vector Store File Does Not Exist, loading documents");
+//            TextReader textReader = new TextReader(models);
+//            textReader.getCustomMetadata().put("filename", "models.txt");
+//            List<Document> documents = textReader.get();
+//            TextSplitter textSplitter = new TokenTextSplitter();
+//            List<Document> splitDocuments = textSplitter.apply(documents);
+//            simpleVectorStore.add(splitDocuments);
+//            simpleVectorStore.save(vectorStoreFile);
+//        }
+//        return simpleVectorStore;
+//    }
 
     private File getVectorStoreFile() {
         Path path = Paths.get("src", "main", "resources", "data");
