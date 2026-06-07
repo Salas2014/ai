@@ -1,6 +1,8 @@
 package com.salas.ai3.configuration;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.google.genai.GoogleGenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.context.annotation.Bean;
@@ -17,7 +19,9 @@ public class ClientChatConfiguration {
 
     @Bean
     @Primary
-    public ChatClient googleGenAiClientBean(GoogleGenAiChatModel chatModel) {
-        return ChatClient.builder(chatModel).build();
+    public ChatClient googleGenAiClientBean(GoogleGenAiChatModel chatModel, ChatMemory chatMemory) {
+        return ChatClient.builder(chatModel)
+                .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
+                .build();
     }
 }
